@@ -75,4 +75,6 @@ ex('Smith Machine Front Squat', 'q g.7 ad.4 co.35', [dict(drop=.004, lean=2), di
 ex('Squat to Calf Raise', 'q ca.9 g.8', [dict(drop=.245, lean=36, **FRONT), dict(drop=.004, lean=2, **LOOSE), dict(drop=-.045, lean=1, fp=34, **LOOSE)], 4.4, [(0, 1), (.04, 1), (.34, 0), (.38, 0), (.62, 1), (.76, 2), (.84, 2), (.97, 1), (1, 1)], FEET)
 def wall(g): q = g.skin(('chest', 'pelvis')); z = q[:, 2].min() + .006; g.box([0, 1.0, z - .03], [1.3, 2.0, .06], 0xDDE3E6, .01)
 ex('Wall Sit', 'q g.6 ad.4 ca.3', [dict(), dict(bend=1)], 4.0, HOLD, {'hip': (0, .53, -.40), 'fw': .085, 'fo': 6, 'fz': .02, 'lean': 0, 'u': (.25, -1, .35), 'el': (.4, 0, -1), 'eb': 40, 'tw': 150}, root='fix', gear=wall)
+# Forearms on the wall like a goalpost, then up overhead and back.
+ex('Wall Slide', 'sd tp.8 ub.7 rd.5', [dict(u=(1, -.06, -.04), eb=92), dict(u=(.52, 1, -.04), eb=24)], 4.4, REP, {'fw': .060, 'fo': 6, 'fz': .10, 'lean': 0, 'drop': .012, 'kn': (.1, 0, 1), 'el': (.1, -1, .25), 'tw': 90}, root='high', gear=wall)
 ball_hold = dict(h=(-.09, -.14, .24), th=(.2, 1, 0), el=(.8, -1, 0))

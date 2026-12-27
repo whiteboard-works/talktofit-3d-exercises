@@ -39,6 +39,9 @@ ex('Roman Chair 45 Degree Side Bend', 'ob co.6 lb.4', [dict(side=-10), dict(side
 # prone on the floor
 SUP = dict(lean=90, floor=.012, ap=62, ha=4, kb=3, el=(1, 0, 0), eb=10, tw=175)
 for n, p in (('Supermans', None), ('Dumbbell Superman', 'dumbbell-small')): ex(n, 'lb g.8 ub.5 h.4 rd.4', [dict(u=(.22, 1, -.02), nod=-4), dict(u=(.22, 1, -.20), bend=-19, hf=-15, nod=-10)], 3.8, (.06, .36, .56, .90), SUP, root='rest', on=('pelvis', 'chest', 'thigh'), leg='fk', af='c', prop=p, held='LR' if p else None, camera=(1, .25, .4), gear=lambda g: g.mat(-1.0, 1.15))
+# Face down on the floor: the arms lift into a Y, a T and a W, with a rest on the floor between.
+YTW = dict(root='rest', on=('pelvis', 'chest', 'thigh'), leg='fk', af='c', camera=(1, .3, .45), gear=lambda g: g.mat(-1.0, 1.15))
+ex('Prone Y-T-W', 'tp rd.9 ub.8 lb.4', [dict(u=(.45, 1, -.02), eb=8), dict(u=(.45, 1, -.20), eb=8, bend=-6), dict(u=(1, .05, -.02), eb=8), dict(u=(1, .05, -.20), eb=8, bend=-6), dict(u=(1, -.45, -.02), eb=100), dict(u=(1, -.45, -.22), eb=100, bend=-6)], 9.0, [(0, 0), (.03, 0), (.12, 1), (.20, 1), (.30, 0), (.36, 2), (.45, 3), (.53, 3), (.63, 2), (.68, 4), (.76, 5), (.82, 5), (.90, 4), (1, 0)], {**SUP, 'el': (0, 1, 0), 'tw': 120, 'nod': -2}, **YTW)
 # --- on the side
 SIDE = dict(root='rest', on=('pelvis', 'chest', 'thigh', 'shin'), af='c', camera=(.15, .3, 1), gear=None)
 def loop(g, bone='thigh', f=.84, r=.075, w=.045):

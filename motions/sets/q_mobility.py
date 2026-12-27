@@ -30,6 +30,9 @@ QW = dict(**{**FOURS, 'at': 'knees'}, lf='w', rig='palm-flat', gear=matf(-.75, .
 ex('Cat Camel', 'co lb.8 ub.6', [dict(lean=72, bend=36, nod=26), dict(lean=105, bend=-20, nod=-30)], 5.0, [0, .5], QB, flow=True, **QW)
 ex('Quadruped Thoracic Rotation', 'ob ub.8 rd.4', [dict(twist=-26, look=-10, lean=94), dict(twist=40, look=20, lean=90)], 5.0, SLOW, {**QB, **{k + 'R': v for k, v in HEAD.items()}, 'hL': (.14, 0, .47), 'hyL': 34}, **{**QW, 'arm': 'fk', 'armL': 'flat', 'af': 'c', 'camera': (.8, .25, .9)}); ALL[-1]['spec']['modes']['af'] = 'c'
 ex('Frog Rock Backs', 'ad g.7 hf.5', [dict(hf=4, lean=88, kb=104), dict(hf=50, lean=81, kb=150)], 4.6, SLOW, {**QB, 'ha': 46, 'hr': 0, 'kb': 94, 'h': (.16, 0, .56), 'nod': -14}, **{**QW, 'camera': (.8, .35, .8)})
+ex('Quadruped Rocking', 'co hf.5 sd.4 g.4', [dict(hf=-4, lean=91, kb=88), dict(hf=46, lean=82, kb=140)], 3.6, SLOW, {**QB, 'h': (.17, 0, .54), 'nod': -18}, **{**QW, 'camera': (1, .22, .5)})
+# One arm goes under the body and then opens to the ceiling; the eyes follow the hand.
+ex('Thread the Needle', 'ob ub.8 rd.5 sd.4', [dict(twist=-34, look=-24, lean=96, uR=(-.9, -.9, .5), ebR=10), dict(twist=46, look=34, lean=90, uR=(.45, .2, -1), ebR=6)], 5.0, SLOW, {**QB, 'elR': (0, 0, -1), 'twR': 90, 'hL': (.14, 0, .47), 'hyL': 34}, **{**QW, 'arm': 'fk', 'armL': 'flat', 'af': 'c', 'camera': (.8, .25, .9)}); ALL[-1]['spec']['modes']['af'] = 'c'
 PRO = dict(hf=0, kb=2, ap=62, ha=3, nod=0, el=(.5, .2, -1)); PRW = dict(root='rest', on=('pelvis', 'thigh'), leg='fk', arm='flat', rig='palm-flat', gear=matf(-1.15, .75), camera=(1, .2, .5))
 UPP = dict(lean=76, bend=-34, hf=-14, nod=-8)
 ex('Prone Press Up Spinal Extension', 'lb tr.6 co.5', [dict(lean=89, bend=-6, hf=0, nod=-8), UPP], 4.6, (.05, .42, .56, .94), {**PRO, 'h': (.24, 0, .40)}, **PRW); ex('Abdominals Stretch Variation One', 'co hf.6', [{**UPP, 'bend': -26}, UPP], 6.0, SLOW, {**PRO, 'h': (.22, 0, .43)}, **PRW)

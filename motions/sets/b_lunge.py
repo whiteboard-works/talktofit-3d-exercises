@@ -40,6 +40,7 @@ walking('Walking Lunge with Twist', M + ' ob.6 co.5', dict(h=(-.13, -.16, .34), 
 SPLIT = dict(fzR=.30, fzL=-.36, fpL=48, knL=(.05, -.3, 1), hip=(0, 0, 0))
 def split(name, m, arms, sec=3.8, base=SPLIT, top=.035, deep=.215, lean=6, times=LOWER, **kw): ex(name, m, [dict(drop=top, lean=lean * .6), dict(drop=deep, lean=lean)], sec, times, {**ON, 'fw': .066, **base, **arms}, root='high', **kw)
 split('Barbell Split Squat', M, BACK, **BB); split('Dumbbell Goblet Split Squat', M + ' co.3', GOBLET, **GOB)
+split('Split Squat', M, HIPS)
 ex('Split Squat Isometric Hold', M, [dict(bend=0), dict(bend=2, drop=.208)], 4.0, HOLD, {**ON, 'fw': .066, **SPLIT, **HIPS, 'drop': .204, 'lean': 4}, root='high')
 FR = .14
 split('Front-Foot-Elevated Split Squat', M, HANG, base={**SPLIT, 'fyR': FR}, top=.005, deep=.215, gear=lambda g: g.box([.066 * g.b.h, FR * g.S / 2, g.at('ankleR')[2] + .07], [.34, FR * g.S, .42], WOODC), **DB)

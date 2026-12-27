@@ -36,6 +36,9 @@ pullup('Machine Assisted Pull Up', gear=assisted, base=dict(hf=0, kb=88, ha=1, a
 pullup('L-Sit Pull-Up', PM + ' co.7 hf.6', gear=neutral_rack, **{k: v for k, v in NEUT.items() if k != 'gear'}, base=dict(hf=88, kb=5, ha=1, ap=26), low=dict(lean=2), top=dict(lean=-10))
 HOLDK = [dict(bar=(.75, .0), sh=(0, .014, 0), lean=-1), dict(bar=(.75, .0), sh=(0, .014, 0), lean=1)]
 pullup('Dead Hang', 'fa la.4 ub.3', keys=HOLDK, sec=4.0, times=HOLD, base=dict(hf=0, kb=8)); pullup('Scapular Pull-Up', 'tp.8 ub la.7', keys=[dict(bar=(.75, .0), sh=(0, .020, 0), lean=0), dict(bar=(.75, .02), sh=(0, -.052, -.018), lean=-8, nod=-6)], sec=2.8, times=REP, base=dict(hf=0, kb=10))
+# Up with a jump, then five seconds down to a dead hang.
+pullup('Pull-Up Negative', times=[(0, 1), (.10, 1), (.80, 0), (.90, 0), (.98, 1), (1, 1)], sec=7.0)
+pullup('Flexed-Arm Hang', 'bi la.9 fa.8 ub.6', keys=[{**UPP, 'bar': (.045, .215), 'nod': -6}, {**UPP, 'bar': (.045, .211), 'nod': -6, 'lean': -16}], sec=4.0, times=HOLD)
 def towels(g):
     y, z = g.grip('L', 0)[1] + .20, g.grip('L', 0)[2]; g.tube([-.78, y, z], [.78, y, z], .0155); [(g.beam([s * .78, 0, z], [s * .78, y + .06, z], .07), g.box([s * .78, .025, z], [.08, .05, 1.0])) for s in (-1, 1)]
     for k in 'LR': x = g.grip(k, 0)[0]; g.fix(1, .055, .028, 0xC9CED1, V(x, y + .018, z), V(x, y - .34, z))
