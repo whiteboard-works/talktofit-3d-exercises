@@ -95,7 +95,8 @@ ex('Band Internal Rotation Endurance Test', 'fd ch.5 la.4', [dict(elL=(-.7, 0, -
 # --- around the head, landmine, holds
 def ring(X, y, z, el): return dict(hL=(-(X - .045) - .185, y, z), hR=((X + .045) - .185, y, z), el=el)
 TB, TS, TF = (0, -1, -.15), (0, .1, -1), (0, 1, -.25)      # the thumbs look up in front, back beside the head and down behind it
-HALO = [{**ring(0, .06, .26, (.6, -1, .1)), 'th': TF}, {**ring(-.24, .20, .04, (.9, .1, .5)), 'th': TS}, {**ring(0, .22, -.16, (.8, .6, .6)), 'th': TB}, {**ring(.24, .20, .04, (.9, .1, .5)), 'th': TS}]
+# The ring lies above the eyes, and the weight comes up in front of the face before it goes beside the head: the forearms pass over the head and not through it.
+HALO = [{**ring(0, .06, .26, (.6, -1, .1)), 'th': TF}, {**ring(-.13, .30, .30, (.7, -.2, .8)), 'th': TF}, {**ring(-.22, .38, .06, (.7, .25, .8)), 'th': TS}, {**ring(0, .30, -.17, (.8, .6, .6)), 'th': TB}, {**ring(.22, .38, .06, (.7, .25, .8)), 'th': TS}, {**ring(.13, .30, .30, (.7, -.2, .8)), 'th': TF}]
 def turned(kind):
     """A weight that turns with the hands."""
     def g_(g):
@@ -103,7 +104,7 @@ def turned(kind):
         if kind == 'dumbbell': g.rod(lambda i: m(i, -.12), lambda i: m(i, .12), .017, STEEL); [g.move(0, .135, .135, RUBBER, lambda i, a=a: m(i, a), lambda i, b=b: m(i, b)) for a, b in ((-.165, -.075), (.075, .165))]
         else: g.move(2, .19, .19, RUBBER, lambda i: m(i, .06), lambda i: m(i, .25)); [g.rod(lambda i, k=k: g.grip(k, i) - ax(i) * .05, lambda i, k=k: g.grip(k, i) + ax(i) * .07, .015, STEEL) for k in 'LR']; g.rod(lambda i: g.grip('L', i) - ax(i) * .05, lambda i: g.grip('R', i) - ax(i) * .05, .015, STEEL)
     return g_
-for n, p in (('Dumbbell Halo', 'dumbbell'), ('Kettlebell Halo', 'kettlebell')): ex(n, 'fd sd.7 co.6 tr.4 ub.4', HALO, 3.8, [0, .25, .5, .75], {**SW, 'fw': .095}, gear=turned(p), arm='ik', rig='overhead', flow=True)
+for n, p in (('Dumbbell Halo', 'dumbbell'), ('Kettlebell Halo', 'kettlebell')): ex(n, 'fd sd.7 co.6 tr.4 ub.4', HALO, 3.8, [0, .14, .29, .5, .71, .86], {**SW, 'fw': .095}, gear=turned(p), arm='ik', rig='overhead', flow=True)
 def landmine(pick='mid', z=1.45, L=None):
     def g_(g):
         P = V(0, .06, z); h = (lambda i: g.mid(i)) if pick == 'mid' else (lambda i: g.grip(pick, i)); D = max(np.linalg.norm(h(i) - P) for i in range(g.n)) + .06; d = lambda i: unit(h(i) - P); g.rod(lambda i: P, lambda i: P + d(i) * (D - .42), .014); g.rod(lambda i: P + d(i) * (D - .42), lambda i: P + d(i) * D, .025); g.move(0, .34, .34, RUBBER, lambda i: P + d(i) * (D - .40), lambda i: P + d(i) * (D - .35)); g.box([0, .015, z], [.5, .03, .5], DARK); g.tube([0, .02, z], [0, .09, z], .035, FRAME)
