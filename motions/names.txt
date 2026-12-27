@@ -13,6 +13,7 @@ Archer Push-Up
 Arm Circles Front / Back
 Arnold Press
 Assault Bike
+Assisted One-Arm Push-Up
 Assisted Pistol Squat
 B-Stance Hip Thrust
 B-stance Back Extension
@@ -106,6 +107,7 @@ Bodyweight Deadlift
 Bodyweight Deficit Reverse Lunge
 Bodyweight Donkey Calf Raise
 Bodyweight Elevated Push Up
+Bodyweight Get-Up
 Bodyweight Hip Abduction
 Bodyweight Knee Push Ups
 Bodyweight Reverse Lunge
@@ -306,6 +308,7 @@ Eccentric Nordic Assisted
 Elbow Side Plank
 Elliptical
 Fire Hydrants
+Flexed-Arm Hang
 Floor Press
 Foot Assisted Pull-Up
 Forward Lunge
@@ -364,6 +367,7 @@ Kettlebell Goblet Curl
 Kettlebell Goblet Squat
 Kettlebell Gorilla Row
 Kettlebell Halo
+Kettlebell Heavy Hold
 Kettlebell Hip Thrust
 Kettlebell One-Arm Swing
 Kettlebell Incline Bench Press
@@ -438,6 +442,7 @@ Machine Seated Calf Raise
 Machine Tricep Extension
 Machine Underhand Row
 Man Maker
+Marching in Place
 Meadows Row
 Medicine Ball Throw
 Mountain Climber
@@ -470,12 +475,15 @@ Power Clean - no overhead press
 Press Sit-Up
 Prone Press Up Spinal Extension
 Prone Y T Raises
+Prone Y-T-W
 Prying Goblet Squat
 Pull Ups
+Pull-Up Negative
 Push Jerk
 Push Up
 Push-Up Plus
 Quadruped Bent Knee Hip Extension
+Quadruped Rocking
 Quadruped Thoracic Rotation
 RKC Plank
 Reverse Crunch
@@ -562,6 +570,7 @@ Snatch-Grip High Pull
 Spider Curl
 Spiderman Stretch
 Split Jerk
+Split Squat
 Split Squat Isometric Hold
 Squat Thrusts
 Squat to Calf Raise
@@ -641,6 +650,7 @@ Tate Press
 Tempo Run
 Thomas Test Hip Extension
 Thoracic Extension over Foam Roller
+Thread the Needle
 Tibialis Raise
 Timed Side Hop Test
 Toes-to-Bar
@@ -663,7 +673,9 @@ Walking Knee Hugs
 Walking Lunge
 Walking Lunge with Twist
 Wall Ball
+Wall Hinge
 Wall Sit
+Wall Slide
 Weighted Parallel Bar Straight Leg Raise
 Weighted Pull Ups
 Wide Incline Push-Up
@@ -679,7 +691,6 @@ Yates Row
 Z Press
 Zercher Squat
 Zottman Curl
-
 Kettlebell Clean
 Kettlebell Clean and Press
 Kettlebell Snatch

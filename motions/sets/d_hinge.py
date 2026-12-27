@@ -71,6 +71,9 @@ def carry1(name, m, arm, sec=1.4, **kw):
     arms = {'uL': arm['u'], 'elL': arm['el'], 'ebL': arm['eb'], 'twL': arm['tw'], 'uR': (.26, -1, .05), 'elR': (.3, 0, -1), 'ebR': 14, 'twR': 88}
     ex(name, m, [{**k, **arms} for k in stride({})], sec * 2, [0, .25, .5, .75], {'fw': .045, 'fo': 6, 'kn': (.08, 0, 1), 'lean': 2}, flow=True, root='high', lift=0, prop='kettlebell-rack', held='L', **kw)
 carry1('Kettlebell Rack Carry', 'co ob.8 ub.7 fd.6 g.4 q.4', dict(u=(.10, -1, .42), el=(.4, -1, -.3), eb=146, tw=70))
+ex('Kettlebell Heavy Hold', 'fa tp.8 co.6 g.3', [dict(bend=0), dict(bend=1.5, drop=.004)], 4.0, HOLD, {'fw': .060, 'fo': 6, 'kn': (.08, 0, 1), 'lean': 1, 'drop': .003, **HANG}, root='high', prop='kettlebell', held='LR')
+def wall_behind(g): z = g.skin('pelvis')[:, 2].min() - .004; g.box([0, 1.0, z - .03], [1.3, 2.0, .06], 0xDDE3E6, .01)
+gm('Wall Hinge', 'g h.9 lb.4', HIPS, 46, gear=wall_behind)
 carry1('Kettlebell Overhead Carry', 'sd co.8 tr.6 ub.6 ob.6 g.4', dict(u=(.02, 1, .0), el=(1, -.1, .2), eb=5, tw=60))
 # pull-throughs: the pull comes from behind between the legs
 def through(cab):

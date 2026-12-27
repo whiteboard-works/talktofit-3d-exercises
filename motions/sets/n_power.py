@@ -93,7 +93,7 @@ def getup(name, prop):
     tall = dict(hip=(0, .525, -.02), lean=2, fzL=.46, fzR=-.49, fpR=74, fwR=.07, knR=(.1, -.6, 1), knL=(.15, .3, 1), hR=(.14, -.60, .02), elR=(.4, 0, -1), thR=(0, 0, 1), flR=0)
     rise = dict(hip=(0, .74, .20), lean=16, fzL=.46, fzR=-.24, fpR=56, fwR=.07, hR=(.14, -.60, .04), elR=(.4, 0, -1), thR=(0, 0, 1)); st = dict(hip=(0, .932, .44), lean=1, fzL=.46, fzR=.46, hR=(.14, -.60, .02), elR=(.4, 0, -1), thR=(0, 0, 1))
     up = [lie, elb, hnd, brg, mid, kn3, tall, rise]; ks = up + [st, {**st, 'hip': (0, .933, .44)}] + up[:0:-1]; n = len(ks); seq(name, 'sd co.9 g.8 q.7 fd.7 ob.7 tr.4', [(j / n, {**T, 'thR': (-1, 0, 0), **k}) for j, k in enumerate(ks)], 14.0, dict(fw=.10, fo=8, kn=(.15, 0, 1)), root='fix', arm='mix', palm=False, rig='grip', prop=prop, held='L', fast=True, camera=(1, .24, .75), gear=lambda g: g.mat(-1.1, 1.1, .9))
-getup('Dumbbell Turkish Get-Up', 'dumbbell'); getup('Kettlebell Turkish Get-Up', 'kettlebell-rack')
+getup('Dumbbell Turkish Get-Up', 'dumbbell'); getup('Kettlebell Turkish Get-Up', 'kettlebell-rack'); getup('Bodyweight Get-Up', None)
 for n, p, t in (('Dumbbell Windmill', 'dumbbell', 92), ('Kettlebell Windmill', 'kettlebell-rack', 60)):
     ex(n, 'ob g.7 h.7 sd.6 co.7', [dict(uR=(.30, -1, .05), ebR=12), dict(pside=-64, lean=26, twist=8, hip=(-.02, 0, 0), drop=.028, uR=(.0, -1, .06), ebR=6, look=20, nod=-8)], 5.2, REP, dict(fw=.17, foL=2, foR=36, knR=(.6, 0, 1), knL=(.1, 0, 1), uL=(.02, 1, .0), elL=(1, -.1, .2), ebL=5, twL=t, elR=(.4, 0, -1), twR=90, th=IN), prop=p, held='L', root='balx', rig='grip', load=.1, camera=(.35, .20, 1))
 BPU = dict(uL=(.02, 1, .0), elL=(1, -.1, .2), ebL=5, twL=60)

@@ -52,6 +52,7 @@ run('Hill Climb Repeats', .68, 'q g h.8 ca', slope=11, L=.27, B=.27, lift=.34, l
 def trail(g): g.box([0, .004, 0], [1.1, .008, 2.4], 0xA58F6E, .003); r = np.random.RandomState(4); [g.box([s * r.uniform(.38, .54), .02, z], [r.uniform(.06, .13), r.uniform(.04, .09), r.uniform(.06, .13)], 0x7E8488, .02) for s in (-1, 1) for z in np.linspace(-1.1, 1.1, 7)]
 run('Trail Run', .72, RUNM + ' ab.5', L=.23, B=.32, lift=.36, lean=9, arms=32, eb=88, gear=trail, base=dict(fw=.040, u=(.3, -1, .1)))
 run('High Knees Running', .62, 'hf q.9 ca.8 g.5 co.5', L=.10, B=.05, duty=.38, lift=.52, kick=-.38, heel=34, toe=24, lean=0, arms=44, bounce=.016, low=.012)
+run('Marching in Place', 1.5, 'hf q.7 co.5 ca.4 g.4', L=.0, B=.0, duty=.56, lift=.40, kick=-.30, heel=6, toe=0, lean=0, arms=40, eb=80, bounce=.004, low=.006, twist=3)
 run('Bounds', 1.05, 'g h.8 q.8 ca.9', L=.42, B=.46, duty=.26, lift=.34, kick=-.10, heel=54, toe=-2, lean=10, arms=56, eb=80, bounce=.040, low=.018, twist=9)
 def poles(g):
     for k, q in (('L', .5), ('R', 0.)):
