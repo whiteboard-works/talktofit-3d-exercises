@@ -58,6 +58,13 @@ seq('Single Arm Dumbbell Snatch', 'g sd.8 tp.8 h.7 q.7 fd.6 co.4', onearm([(0, D
 seq('Dumbbell Single Arm Clean And Press', 'fd g.8 sd.7 q.7 tr.7 tp.6 h.6', onearm([(0, D0), (.14, D1), (.21, D2), (.29, DR), (.38, DRS), (.45, DRS), (.58, D5), (.67, D5), (.78, DRS), (.88, dict(drop=.06, lean=22, h=(-.02, -.56, .22)))]), 5.0, DS, **OA, quick=[(0.14, 0.29)])
 KS = dict(fw=.125, fo=16, kn=(.3, 0, 1), th=(-.8, 0, .5), el=(.8, -.4, -.4)); KR = {'h': (.0, .03, .24), 'el': (.45, -1, .35), 'th': (-.7, .1, -.7)}
 seq('Double Kettlebell Clean and Press', 'fd g.8 sd.7 tr.7 h.7 q.6 tp.5', [(0, dict(drop=.055, lean=58, h=(-.10, -.50, -.30), nod=-14)), (.12, dict(drop=.01, lean=8, h=(-.04, -.58, .20))), (.20, dict(drop=.0, lean=-2, h=(.0, -.28, .28), el=(.7, -.6, -.5))), (.28, dict(drop=.025, lean=0, **KR)), (.38, dict(drop=.004, **KR)), (.45, dict(drop=.004, **KR)), (.58, dict(drop=.004, h=(.0, .63, .0), el=(1, -.4, .3), th=(-.9, 0, -.45), sh=(-.004, .03, 0))), (.67, dict(drop=.004, h=(.0, .63, .0), el=(1, -.4, .3), th=(-.9, 0, -.45), sh=(-.004, .03, 0))), (.79, dict(drop=.01, **KR)), (.90, dict(drop=.02, lean=14, h=(-.04, -.56, .22)))], 4.6, KS, arm='ik', root='bal', prop='kettlebell-rack', held='LR', load=.25, fast=True, quick=[(0.12, 0.28)])
+# --- one kettlebell: the free arm hangs beside the body
+K1 = dict(armL='ik', rig='grip', prop='kettlebell-rack', held='L', load=.2, root='bal', fast=True, camera=(-.75, .20, 1)); K1B = dict(fw=.125, fo=16, kn=(.3, 0, 1), thL=(-.8, 0, .5), elL=(.8, -.4, -.4), **R1)
+KB0 = dict(drop=.055, lean=58, h=(-.14, -.50, -.30), nod=-14); KB1 = dict(drop=.01, lean=8, h=(-.10, -.58, .20)); KB2 = dict(drop=.0, lean=-2, h=(.0, -.28, .28), el=(.7, -.6, -.5)); KBD = dict(drop=.02, lean=14, h=(-.08, -.56, .22))
+KRD = dict(drop=.025, lean=0, **KR); KRK = dict(drop=.004, **KR); KOH = dict(drop=.004, h=(.0, .63, .0), el=(1, -.4, .3), th=(-.9, 0, -.45), sh=(-.004, .03, 0))
+seq('Kettlebell Clean', 'g h.9 fa.7 bi.6 tp.6 q.6 co.5', onearm([(0, KB0), (.14, KB1), (.23, KB2), (.33, KRD), (.45, KRK), (.62, KRK), (.80, KBD)]), 3.4, K1B, **K1, quick=[(0.14, 0.33)])
+seq('Kettlebell Clean and Press', 'fd g.8 sd.7 tr.7 h.7 q.6 tp.5 co.5', onearm([(0, KB0), (.12, KB1), (.20, KB2), (.28, KRD), (.38, KRK), (.45, KRK), (.58, KOH), (.67, KOH), (.79, {**KRK, 'drop': .01}), (.90, KBD)]), 4.6, K1B, **K1, quick=[(0.12, 0.28)])
+seq('Kettlebell Snatch', 'g h.9 sd.8 tp.7 q.6 fa.6 co.5', onearm([(0, KB0), (.15, KB1), (.23, dict(drop=-.01, lean=-3, h=(.02, -.05, .26), el=(1, .5, -.2))), (.32, dict(drop=.03, lean=1, h=(.02, .40, .10), el=(1, -.2, .3), th=(-.9, 0, -.45))), (.42, {**KOH, 'drop': .02}), (.50, KOH), (.66, KOH), (.78, dict(drop=.01, lean=4, h=(.0, -.05, .28), el=(.8, -.5, -.3))), (.90, KBD)]), 3.8, K1B, **K1, quick=[(0.15, 0.42)])
 # --- floor and standing: hands stay at hw while fl is 1
 def sq(z=.30, x=.19): return dict(hip=(0, .475, -.28), lean=86, fp=40, fz=0, fl=1, hw=(x, 0, z), nod=-14, kn=(.4, .2, 1))
 AIR = dict(hip=(0, .485, -.20), lean=87, fp=52, fz=-.56, fy=.10, fl=1); PL = dict(hip=(0, .405, -.195), lean=78, fp=62, fz=-1.052, fl=1, nod=-10, kn=(.05, -.3, 1)); LOWP = dict(hip=(0, .235, -.155), lean=91, fp=64, fz=-1.052, fl=1, nod=-14, kn=(.05, -.3, 1), el=(.75, .1, -.75))
@@ -89,6 +96,9 @@ def getup(name, prop):
 getup('Dumbbell Turkish Get-Up', 'dumbbell'); getup('Kettlebell Turkish Get-Up', 'kettlebell-rack')
 for n, p, t in (('Dumbbell Windmill', 'dumbbell', 92), ('Kettlebell Windmill', 'kettlebell-rack', 60)):
     ex(n, 'ob g.7 h.7 sd.6 co.7', [dict(uR=(.30, -1, .05), ebR=12), dict(pside=-64, lean=26, twist=8, hip=(-.02, 0, 0), drop=.028, uR=(.0, -1, .06), ebR=6, look=20, nod=-8)], 5.2, REP, dict(fw=.17, foL=2, foR=36, knR=(.6, 0, 1), knL=(.1, 0, 1), uL=(.02, 1, .0), elL=(1, -.1, .2), ebL=5, twL=t, elR=(.4, 0, -1), twR=90, th=IN), prop=p, held='L', root='balx', rig='grip', load=.1, camera=(.35, .20, 1))
+BPU = dict(uL=(.02, 1, .0), elL=(1, -.1, .2), ebL=5, twL=60)
+ex('Kettlebell Bent Press', 'ob sd.8 tr.7 g.7 co.7 h.5', [dict(uL=(.10, -1, .42), elL=(.4, -1, -.3), ebL=146, twL=70, uR=(.30, -1, .05), ebR=12), dict(pside=-58, lean=24, twist=8, hip=(-.02, 0, 0), drop=.06, uR=(.0, -1, .06), ebR=6, look=20, nod=-8, **BPU), dict(uR=(.30, -1, .05), ebR=12, **BPU)], 6.5,
+   [(0, 0), (.06, 0), (.40, 1), (.48, 1), (.68, 2), (.78, 2), (.96, 0), (1, 0)], dict(fw=.17, foL=2, foR=36, knR=(.6, 0, 1), knL=(.1, 0, 1), elR=(.4, 0, -1), twR=90, th=IN), prop='kettlebell-rack', held='L', root='balx', rig='grip', load=.1, camera=(.35, .20, 1))
 # --- throws: the ball leaves the hands
 def thrown(free, target, r=.17, color=0x3F5870, wall=None):
     """free: (leaves, returns) as shares of the loop. target(g): where it turns round."""

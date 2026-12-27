@@ -65,6 +65,12 @@ CM = 'fa tp.8 co.7 g.4 q.4'
 carry('Dumbbell Farmer Carry', CM, HANG, prop='dumbbell', held='LR'); carry('Kettlebell Farmers Carry', CM, HANG, prop='kettlebell', held='LR'); carry('Trap Bar Carry', CM, dict(gw=.3175, th=(0, 0, 1), el=(.5, 0, -1), bz=.02), real=('gw',), prop='trapbar', arm='hang', free=True)
 def suit(name, prop): ex(name, 'ob fa.9 co.8 tp.5', stride({**HANG, 'uR': (.26, -1, .05), 'ebR': 14}), 2.8, [0, .25, .5, .75], {'fw': .045, 'fo': 6, 'kn': (.08, 0, 1), 'lean': 2}, flow=True, root='high', lift=0, prop=prop, held='L')
 suit('Dumbbell Suitcase Carry', 'dumbbell'); suit('Kettlebell Suitcase Carry', 'kettlebell')
+# one bell in the rack or overhead: the legs change sides with every step, the arms do not
+def carry1(name, m, arm, sec=1.4, **kw):
+    arms = {'uL': arm['u'], 'elL': arm['el'], 'ebL': arm['eb'], 'twL': arm['tw'], 'uR': (.26, -1, .05), 'elR': (.3, 0, -1), 'ebR': 14, 'twR': 88}
+    ex(name, m, [{**k, **arms} for k in stride({})], sec * 2, [0, .25, .5, .75], {'fw': .045, 'fo': 6, 'kn': (.08, 0, 1), 'lean': 2}, flow=True, root='high', lift=0, prop='kettlebell-rack', held='L', **kw)
+carry1('Kettlebell Rack Carry', 'co ob.8 ub.7 fd.6 g.4 q.4', dict(u=(.10, -1, .42), el=(.4, -1, -.3), eb=146, tw=70))
+carry1('Kettlebell Overhead Carry', 'sd co.8 tr.6 ub.6 ob.6 g.4', dict(u=(.02, 1, .0), el=(1, -.1, .2), eb=5, tw=60))
 # pull-throughs: the pull comes from behind between the legs
 def through(cab):
     def g_(g):

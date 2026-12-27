@@ -679,3 +679,11 @@ Yates Row
 Z Press
 Zercher Squat
 Zottman Curl
+
+Kettlebell Clean
+Kettlebell Clean and Press
+Kettlebell Snatch
+Kettlebell Bent Press
+Double Kettlebell Front Squat
+Kettlebell Rack Carry
+Kettlebell Overhead Carry
