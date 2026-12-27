@@ -268,6 +268,8 @@ export class ExercisePlayer {
     this.clear()
     for (const skin of this.skins.values()) void skin.then((t) => t.dispose())
     this.renderer.dispose()
+    // Browsers allow only a few WebGL contexts at once, so give this one back now and not at the next garbage collection.
+    this.renderer.forceContextLoss()
   }
 
   private clear() {
