@@ -5566,6 +5566,60 @@
   "set": "d_hinge"
  },
  {
+  "id": "kettlebell-one-arm-swing",
+  "name": "Kettlebell One-Arm Swing",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.95
+   },
+   {
+    "name": "Lower Back",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   },
+   {
+    "name": "Obliques",
+    "share": 0.5
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "Back rounds",
+    "region": "back"
+   },
+   {
+    "id": "squat",
+    "label": "Squatting instead of hinging",
+    "region": "knees"
+   },
+   {
+    "id": "neck",
+    "label": "Head is thrown back",
+    "region": "neck"
+   }
+  ],
+  "frames": 60,
+  "fps": 30,
+  "set": "d_hinge"
+ },
+ {
   "id": "trap-bar-deadlift",
   "name": "Trap Bar Deadlift",
   "muscles": [

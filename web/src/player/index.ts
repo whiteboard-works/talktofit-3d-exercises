@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { Library, type Asset, type Framing, type Header, type Sex } from './asset'
+import { Library, type Asset, type ClipHeader, type Framing, type Header, type Sex, type Vec3 } from './asset'
 import { paintMuscles, paintSpot } from './paint'
 import { Skin, type Weights } from './skin'
 
@@ -22,6 +22,10 @@ export interface PlayerOptions {
   /** Colour of the working muscles. */
   accent?: THREE.ColorRepresentation
   background?: THREE.ColorRepresentation | null
+  /** Look from this direction instead of the view chosen for each exercise, for example [-1, 0.08, 0] for a side view. */
+  from?: Vec3
+  /** Turn slowly around the body until it is touched. On by default. */
+  turn?: boolean
   onFrame?: (frame: number) => void
   /** A click on the body: 1 is the first muscle, 0 is none. */
   onMuscle?: (muscle: number) => void
@@ -191,8 +195,8 @@ export class ExercisePlayer {
     this.wrong = false
     this.muscle = 0
     this.opacity = opacity.map((o) => 0.8 * o)
-    this.home = this.view(clip.header.camera)
-    this.controls.autoRotate = !still()
+    this.home = this.view(this.framing(clip.header))
+    this.controls.autoRotate = this.options.turn !== false && !still()
     this.look(this.home)
     this.draw()
     this.repaint()
@@ -414,6 +418,24 @@ export class ExercisePlayer {
     else this.last = 0
   }
 
+  /** The view of the whole exercise: the one in the clip, or the same space seen from `options.from`. */
+  private framing(header: ClipHeader): Framing {
+    const { from } = this.options
+    if (!from || !header.bounds) return header.camera
+    const [lo, hi] = header.bounds
+    const view = new THREE.Vector3(...from).normalize()
+    const right = new THREE.Vector3(0, 1, 0).cross(view).normalize()
+    const up = view.clone().cross(right)
+    const size = (axis: THREE.Vector3) =>
+      Math.abs(axis.x) * (hi[0] - lo[0]) + Math.abs(axis.y) * (hi[1] - lo[1]) + Math.abs(axis.z) * (hi[2] - lo[2])
+    return {
+      center: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2],
+      from: view.toArray() as Vec3,
+      height: size(up) * 1.1,
+      width: size(right) * 1.08,
+    }
+  }
+
   private view({ center, from, height, width }: Framing): View {
     const tall = Math.max(height, width / this.camera.aspect)
     return {
@@ -444,7 +466,7 @@ export class ExercisePlayer {
     this.camera.updateProjectionMatrix()
     const header = this.loaded?.skin.clip.header
     if (header) {
-      this.home = this.view(header.camera)
+      this.home = this.view(this.framing(header))
       const guide = this.mistake && header.guides?.[this.mistake.id]
       this.move = null
       this.look(guide ? this.view(guide) : this.home)
