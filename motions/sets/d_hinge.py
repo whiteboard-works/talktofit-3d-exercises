@@ -51,6 +51,8 @@ ex('Romanian Deadlift Hamstring Sweeps', 'h g.6 ca.4 lb.3', alt({**TOP, **LOOSE}
 KB = dict(th=(-1, 0, 0), el=(.7, 0, -1))
 ex('Kettlebell Sumo Deadlift', 'g ad.9 q.8 h.6 lb.5', [dict(drop=.19, lean=40, h=(-.135, -.63, .06)), dict(drop=.004, lean=0, h=(-.135, -.62, .10))], 3.8, REP, {**SUMO, 'fw': .16, 'fo': 30, **KB}, prop='goblet-kettlebell', arm='ik', load=.4, fit={0: ('hands', .27)})
 ex('Kettlebell Swing', 'g h.95 lb.6 co.5 fd.4 fa.4', [dict(drop=.075, lean=66, h=(-.145, -.40, -.46), nod=-16), dict(drop=.010, lean=10, h=(-.145, -.58, .22)), dict(drop=.002, lean=-3, h=(-.145, -.06, .62)), dict(drop=.010, lean=10, h=(-.145, -.58, .22))], 2.0, [0, .24, .5, .76], {'fw': .125, 'fo': 18, 'kn': (.4, 0, 1), 'th': (-1, 0, 0), 'el': (.8, -.6, -.2)}, prop='swing-bell-R', held='R', arm='ik', load=.2, flow=True, root='bal', camera=(1, .2, .6))
+# one hand: the bell hangs from the middle, the free arm swings along beside the body
+ex('Kettlebell One-Arm Swing', 'g h.95 lb.6 co.5 ob.5 fa.5 fd.4', [dict(drop=.075, lean=66, hL=(-.18, -.40, -.46), nod=-16, uR=(.34, -.55, -1), ebR=22), dict(drop=.010, lean=10, hL=(-.18, -.58, .22), uR=(.30, -1, .05), ebR=16), dict(drop=.002, lean=-3, hL=(-.18, -.06, .62), uR=(.34, -1, .45), ebR=30), dict(drop=.010, lean=10, hL=(-.18, -.58, .22), uR=(.30, -1, .05), ebR=16)], 2.0, [0, .24, .5, .76], {'fw': .125, 'fo': 18, 'kn': (.4, 0, 1), 'thL': (-1, 0, 0), 'elL': (.8, -.6, -.2), 'elR': (.4, 0, -1), 'twR': 80}, prop='kettlebell', held='L', arm='fk', armL='ik', load=.2, flow=True, root='bal', camera=(-1, .2, .6))
 # trap bar
 TB = dict(fw=.070, fo=6, gw=.3175, th=(0, 0, 1), el=(.5, 0, -1), bz=.03)
 ex('Trap Bar Deadlift', 'q g.95 h.6 tp.5 lb.5 fa.4', [dict(drop=.20, lean=40, nod=-6), dict(drop=.004, lean=0)], 4.0, REP, TB, prop='trapbar', arm='hang', free=True, load=.7, fit={0: ('hands', .411)}, real=('gw',))
@@ -63,6 +65,12 @@ CM = 'fa tp.8 co.7 g.4 q.4'
 carry('Dumbbell Farmer Carry', CM, HANG, prop='dumbbell', held='LR'); carry('Kettlebell Farmers Carry', CM, HANG, prop='kettlebell', held='LR'); carry('Trap Bar Carry', CM, dict(gw=.3175, th=(0, 0, 1), el=(.5, 0, -1), bz=.02), real=('gw',), prop='trapbar', arm='hang', free=True)
 def suit(name, prop): ex(name, 'ob fa.9 co.8 tp.5', stride({**HANG, 'uR': (.26, -1, .05), 'ebR': 14}), 2.8, [0, .25, .5, .75], {'fw': .045, 'fo': 6, 'kn': (.08, 0, 1), 'lean': 2}, flow=True, root='high', lift=0, prop=prop, held='L')
 suit('Dumbbell Suitcase Carry', 'dumbbell'); suit('Kettlebell Suitcase Carry', 'kettlebell')
+# one bell in the rack or overhead: the legs change sides with every step, the arms do not
+def carry1(name, m, arm, sec=1.4, **kw):
+    arms = {'uL': arm['u'], 'elL': arm['el'], 'ebL': arm['eb'], 'twL': arm['tw'], 'uR': (.26, -1, .05), 'elR': (.3, 0, -1), 'ebR': 14, 'twR': 88}
+    ex(name, m, [{**k, **arms} for k in stride({})], sec * 2, [0, .25, .5, .75], {'fw': .045, 'fo': 6, 'kn': (.08, 0, 1), 'lean': 2}, flow=True, root='high', lift=0, prop='kettlebell-rack', held='L', **kw)
+carry1('Kettlebell Rack Carry', 'co ob.8 ub.7 fd.6 g.4 q.4', dict(u=(.10, -1, .42), el=(.4, -1, -.3), eb=146, tw=70))
+carry1('Kettlebell Overhead Carry', 'sd co.8 tr.6 ub.6 ob.6 g.4', dict(u=(.02, 1, .0), el=(1, -.1, .2), eb=5, tw=60))
 # pull-throughs: the pull comes from behind between the legs
 def through(cab):
     def g_(g):

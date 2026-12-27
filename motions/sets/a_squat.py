@@ -62,6 +62,7 @@ ex('Dumbbell Overhead Squat', 'q g.8 sd.6 co.5 ub.45 ad.4', [dict(drop=.004, lea
 RACK = dict(u=(.10, -1, .42), el=(.4, -1, -.3), eb=146, tw=70)
 ex('Kettlebell Thruster', 'q g.8 fd.8 tr.6 co.4', [dict(drop=.245, lean=20, **RACK), dict(drop=.004, lean=0, **RACK), dict(drop=.004, lean=-1, u=(.10, 1, .04), el=(1, 0, .3), eb=6, tw=130)], 4.0,
    [(0, 1), (.05, 1), (.32, 0), (.36, 0), (.55, 1), (.72, 2), (.80, 2), (.97, 1), (1, 1)], FEET, prop='kettlebell-rack', held='LR', load=.3, rig='overhead')
+ex('Double Kettlebell Front Squat', 'q g.8 ad.4 co.5 ub.4', [dict(drop=.004, lean=0, **RACK), dict(drop=.250, lean=20, **RACK)], 4.0, LOWER, FEET, prop='kettlebell-rack', held='LR', load=.3)
 ex('Dumbbell Thruster', 'q g.8 fd.8 tr.6 sd.5 co.4', [dict(drop=.245, lean=20, **SHOULDERS), dict(drop=.004, lean=0, **SHOULDERS), dict(drop=.004, lean=-1, u=(.10, 1, .04), el=(1, 0, .3), eb=6, tw=110)], 4.0,
    [(0, 1), (.05, 1), (.32, 0), (.36, 0), (.55, 1), (.72, 2), (.80, 2), (.97, 1), (1, 1)], FEET, prop='dumbbell', held='LR', load=.3, rig='overhead')
 def squat_band(g):

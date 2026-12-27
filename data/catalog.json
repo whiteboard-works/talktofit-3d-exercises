@@ -976,6 +976,52 @@
   "set": "a_squat"
  },
  {
+  "id": "double-kettlebell-front-squat",
+  "name": "Double Kettlebell Front Squat",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   },
+   {
+    "name": "Adductors",
+    "share": 0.4
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "knees",
+    "label": "Knees cave in",
+    "region": "knees"
+   },
+   {
+    "id": "lean",
+    "label": "Chest falls forward",
+    "region": "torso"
+   },
+   {
+    "id": "half",
+    "label": "Squat is too shallow",
+    "region": "hips"
+   }
+  ],
+  "frames": 120,
+  "fps": 30,
+  "set": "a_squat"
+ },
+ {
   "id": "dumbbell-thruster",
   "name": "Dumbbell Thruster",
   "muscles": [
@@ -5566,6 +5612,60 @@
   "set": "d_hinge"
  },
  {
+  "id": "kettlebell-one-arm-swing",
+  "name": "Kettlebell One-Arm Swing",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.95
+   },
+   {
+    "name": "Lower Back",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   },
+   {
+    "name": "Obliques",
+    "share": 0.5
+   },
+   {
+    "name": "Forearms",
+    "share": 0.5
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "Back rounds",
+    "region": "back"
+   },
+   {
+    "id": "squat",
+    "label": "Squatting instead of hinging",
+    "region": "knees"
+   },
+   {
+    "id": "neck",
+    "label": "Head is thrown back",
+    "region": "neck"
+   }
+  ],
+  "frames": 60,
+  "fps": 30,
+  "set": "d_hinge"
+ },
+ {
   "id": "trap-bar-deadlift",
   "name": "Trap Bar Deadlift",
   "muscles": [
@@ -5814,6 +5914,106 @@
    {
     "name": "Traps",
     "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "side",
+    "label": "Body tips to one side",
+    "region": "torso"
+   },
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "shrug",
+    "label": "Shoulders creep up to the ears",
+    "region": "shoulders"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "d_hinge"
+ },
+ {
+  "id": "kettlebell-rack-carry",
+  "name": "Kettlebell Rack Carry",
+  "muscles": [
+   {
+    "name": "Core",
+    "share": 1.0
+   },
+   {
+    "name": "Obliques",
+    "share": 0.8
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.7
+   },
+   {
+    "name": "Front Delts",
+    "share": 0.6
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
+   },
+   {
+    "name": "Quads",
+    "share": 0.4
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "side",
+    "label": "Body tips to one side",
+    "region": "torso"
+   },
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   },
+   {
+    "id": "shrug",
+    "label": "Shoulders creep up to the ears",
+    "region": "shoulders"
+   }
+  ],
+  "frames": 84,
+  "fps": 30,
+  "set": "d_hinge"
+ },
+ {
+  "id": "kettlebell-overhead-carry",
+  "name": "Kettlebell Overhead Carry",
+  "muscles": [
+   {
+    "name": "Side Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Core",
+    "share": 0.8
+   },
+   {
+    "name": "Triceps",
+    "share": 0.6
+   },
+   {
+    "name": "Upper Back",
+    "share": 0.6
+   },
+   {
+    "name": "Obliques",
+    "share": 0.6
+   },
+   {
+    "name": "Glutes",
+    "share": 0.4
    }
   ],
   "mistakes": [
@@ -21752,6 +21952,172 @@
   "set": "n_power"
  },
  {
+  "id": "kettlebell-clean",
+  "name": "Kettlebell Clean",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.9
+   },
+   {
+    "name": "Forearms",
+    "share": 0.7
+   },
+   {
+    "name": "Biceps",
+    "share": 0.6
+   },
+   {
+    "name": "Traps",
+    "share": 0.6
+   },
+   {
+    "name": "Quads",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "Back rounds in the pull",
+    "region": "back"
+   },
+   {
+    "id": "knees",
+    "label": "Knees cave in",
+    "region": "knees"
+   },
+   {
+    "id": "stiff",
+    "label": "Catching with stiff legs",
+    "region": "knees"
+   }
+  ],
+  "frames": 91,
+  "fps": 30,
+  "set": "n_power"
+ },
+ {
+  "id": "kettlebell-clean-and-press",
+  "name": "Kettlebell Clean and Press",
+  "muscles": [
+   {
+    "name": "Front Delts",
+    "share": 1.0
+   },
+   {
+    "name": "Glutes",
+    "share": 0.8
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.7
+   },
+   {
+    "name": "Triceps",
+    "share": 0.7
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.7
+   },
+   {
+    "name": "Quads",
+    "share": 0.6
+   },
+   {
+    "name": "Traps",
+    "share": 0.5
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "Back rounds in the pull",
+    "region": "back"
+   },
+   {
+    "id": "knees",
+    "label": "Knees cave in",
+    "region": "knees"
+   },
+   {
+    "id": "stiff",
+    "label": "Catching with stiff legs",
+    "region": "knees"
+   }
+  ],
+  "frames": 125,
+  "fps": 30,
+  "set": "n_power"
+ },
+ {
+  "id": "kettlebell-snatch",
+  "name": "Kettlebell Snatch",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.9
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.8
+   },
+   {
+    "name": "Traps",
+    "share": 0.7
+   },
+   {
+    "name": "Quads",
+    "share": 0.6
+   },
+   {
+    "name": "Forearms",
+    "share": 0.6
+   },
+   {
+    "name": "Core",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "Back rounds in the pull",
+    "region": "back"
+   },
+   {
+    "id": "knees",
+    "label": "Knees cave in",
+    "region": "knees"
+   },
+   {
+    "id": "stiff",
+    "label": "Catching with stiff legs",
+    "region": "knees"
+   }
+  ],
+  "frames": 96,
+  "fps": 30,
+  "set": "n_power"
+ },
+ {
   "id": "burpee",
   "name": "Burpee",
   "muscles": [
@@ -22150,6 +22516,56 @@
    }
   ],
   "frames": 156,
+  "fps": 30,
+  "set": "n_power"
+ },
+ {
+  "id": "kettlebell-bent-press",
+  "name": "Kettlebell Bent Press",
+  "muscles": [
+   {
+    "name": "Obliques",
+    "share": 1.0
+   },
+   {
+    "name": "Side Delts",
+    "share": 0.8
+   },
+   {
+    "name": "Triceps",
+    "share": 0.7
+   },
+   {
+    "name": "Glutes",
+    "share": 0.7
+   },
+   {
+    "name": "Core",
+    "share": 0.7
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "back",
+    "label": "Back rounds in the pull",
+    "region": "back"
+   },
+   {
+    "id": "knees",
+    "label": "Knees cave in",
+    "region": "knees"
+   },
+   {
+    "id": "stiff",
+    "label": "Catching with stiff legs",
+    "region": "knees"
+   }
+  ],
+  "frames": 195,
   "fps": 30,
   "set": "n_power"
  },
